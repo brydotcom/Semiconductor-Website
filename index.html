@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semiconductor Basics </title>
+    <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body class = "home">
+    <header class="site-nav">
+    <div class="brand">Semiconductor Basics</div>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="life-before.html">Life Before</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="impact.html">Impact</a>
+    </nav>
+  </header>
+
+  <main class="wrapper">
+
+<h1 class="title" aria-label="Brief History of Semiconductor Devices and Their Impact on Phones">
+      <span style="--i:1">Brief</span>
+      <span style="--i:2">History</span>
+      <span style="--i:3">of</span>
+      <span style="--i:4">Semiconductor</span>
+      <span style="--i:5">Devices</span>
+      <span style="--i:5">and</span>
+      <span style="--i:5">Their</span>
+      <span style="--i:5">Impact</span>
+      <span style="--i:5">on</span>
+      <span style="--i:5">Phones</span>
+</h1>
+  <p>Today's chips that power everything. Semiconductors.</p> 
+
+  <p> A quick, brief introduction of the history, their evolution, 
+    and the impact they have today.
+  </p> 
+
+<figure class="img-center">
+<img src="assets/semiconductors-hero-image.jpg" alt="Semiconductors hero image" />
+  
+</figure>
+
+<script>
+  (function () {
+  const title = document.querySelector('.title');
+  if (!title) return;
+
+  const FADE_RANGE  = 150;  // px to go from fully visible → fully transparent
+  const MIN_OPACITY = 0.0;  // set to 0.15 if you want it to never fully disappear
+
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    const t = Math.min(y / FADE_RANGE, 1);          // 0 → 1
+    const opacity = 1 - t;                          // 1 → 0
+    title.style.opacity = Math.max(MIN_OPACITY, opacity).toFixed(3);
+    title.style.transform = `translateY(${Math.min(y, FADE_RANGE) * 0.12}px)`;
+  }
+
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+
+</body>
+</html>
